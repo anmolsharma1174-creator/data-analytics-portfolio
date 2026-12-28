@@ -2,7 +2,7 @@
 
 **Tools:** Python, PyTorch, NumPy
 **Data:** BreastMNIST (part of MedMNIST), 780 greyscale breast ultrasound images at 28 × 28 pixels, using the official train (546), validation (78) and test (156) splits
-**Notebook:** [Open in Google Colab](https://colab.research.google.com/drive/1jsIgjwOPOxmX0d4rxZJy9dy5VzDO4czV?usp=sharing)
+**Code:** [breast_cancer_cnn.ipynb](breast_cancer_cnn.ipynb), or [open it in Google Colab](https://colab.research.google.com/drive/1jsIgjwOPOxmX0d4rxZJy9dy5VzDO4czV?usp=sharing)
 
 > **Not a medical tool.** This is a university project on a small, low-resolution dataset. It must not be used for diagnosis.
 
@@ -34,6 +34,19 @@ Can a small neural network tell malignant from non-malignant breast ultrasound i
 ## Built again from scratch
 
 I rebuilt the same network in plain NumPy, with no PyTorch or automatic differentiation: convolution, pooling, loss, and the forward and backward passes. I checked the gradients against numerical estimates (largest relative error about 7 × 10⁻¹⁰), then trained it on 150 images. It classified 45 of 60 unseen images correctly (75%).
+
+## Run it
+
+Open the notebook in Colab and run both cells, or run it on your own computer:
+
+```bash
+pip install -r requirements.txt jupyter
+jupyter notebook breast_cancer_cnn.ipynb
+```
+
+The dataset downloads by itself. Everything runs on a CPU; the NumPy part is slow and takes several minutes.
+
+The saved notebook shows the final model (class-weighted with dropout) and the NumPy version. The baseline and class-weighted rows in the table come from earlier runs of the same script. To repeat them, set `dropout_p=0`, and for the baseline also remove `weight=class_weights_tensor` from the loss.
 
 ## Limitations
 
